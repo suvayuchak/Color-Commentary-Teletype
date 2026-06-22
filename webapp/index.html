@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Two Wheeler Loan Journey</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Two Wheeler Loan Journey</h1>
+        <p>Screen 1: Basic Details (BDE-1)</p>
+      </header>
+
+      <section class="card camera-card">
+        <h2>Document Intake</h2>
+        <div class="actions">
+          <button id="ocrBtn">OCR Document</button>
+          <button id="qrBtn">Scan QR</button>
+          <button id="stopCameraBtn" class="secondary">Stop Camera</button>
+        </div>
+        <video id="cameraPreview" autoplay playsinline muted></video>
+        <p id="cameraStatus" class="hint">Camera not started.</p>
+
+        <details>
+          <summary>Use mock XML payload (for demo/testing)</summary>
+          <textarea id="xmlInput" rows="8"></textarea>
+          <button id="parseXmlBtn">Parse XML & Autofill</button>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2>Basic details BDE-1</h2>
+        <form id="bde1Form">
+          <div class="grid">
+            <label>Product
+              <input name="product" value="TWL" readonly />
+            </label>
+
+            <label>Customer
+              <input name="customer" value="Individual" readonly />
+            </label>
+
+            <label>Preferred Language
+              <select name="preferredLanguage">
+                <option selected>English</option>
+                <option>Hindi</option>
+                <option>Tamil</option>
+                <option>Telugu</option>
+                <option>Kannada</option>
+              </select>
+            </label>
+
+            <label>Mobile
+              <input name="mobile" type="tel" placeholder="Enter mobile" />
+            </label>
+
+            <label>Aadhar Number (SF OCR - Auto)
+              <input name="aadhar" placeholder="Will autofill from OCR/QR XML" />
+            </label>
+
+            <label>Salutation
+              <input name="salutation" placeholder="Mr/Ms/Mrs" />
+            </label>
+
+            <label>Gender
+              <select name="gender">
+                <option value="">Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </label>
+
+            <label>First Name
+              <input name="firstName" />
+            </label>
+
+            <label>Middle Name
+              <input name="middleName" />
+            </label>
+
+            <label>Last Name
+              <input name="lastName" />
+            </label>
+
+            <label>DOB
+              <input name="dob" type="date" />
+            </label>
+
+            <label>PAN Details
+              <div class="inline">
+                <input name="pan" placeholder="Enter PAN / OCR input" />
+                <button type="button" id="verifyPanBtn">Verify PAN</button>
+              </div>
+            </label>
+
+            <label>Requested Loan Amount
+              <input name="requestedLoanAmount" type="number" min="0" />
+            </label>
+
+            <label>Pincode
+              <input name="pincode" maxlength="6" />
+            </label>
+
+            <label>Hub Branch
+              <input name="hubBranch" />
+            </label>
+
+            <label>Spoke Branch
+              <input name="spokeBranch" />
+            </label>
+
+            <label>CRE Name
+              <input name="creName" />
+            </label>
+
+            <label>SM Name
+              <input name="smName" />
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>PAN Verification Result (Mocked)</h2>
+        <div class="result-grid">
+          <div><strong>PAN verification status:</strong> <span id="panStatus">Not Verified</span></div>
+          <div><strong>PAN name match:</strong> <span id="panNameMatch">-</span></div>
+          <div><strong>PAN DOB match:</strong> <span id="panDobMatch">-</span></div>
+        </div>
+      </section>
+
+      <section class="card actions-footer">
+        <button id="initiateKycBtn">Initiate KYC</button>
+        <button id="initiateDigilockerBtn">Initiate Digilocker</button>
+      </section>
+
+      <section class="card next-screen">
+        <h2>Screen 2 Placeholder</h2>
+        <p>Journey supports multiple screens. Continue your next screen implementation here.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
